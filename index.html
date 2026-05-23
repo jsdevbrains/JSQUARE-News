@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="JSquare AI-Powered .NET Internship 2026 — Microsoft Certified Trainer, 18 years experience, max 10 students per batch."/>
+<title>JSquare — .NET Internship 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --grab-green:#00B14F;
+  --grab-green-dark:#009140;
+  --grab-green-light:#E8F8EE;
+  --grab-green-mid:#C2EDCF;
+  --grab-black:#1A1A1A;
+  --grab-gray:#6B7280;
+  --grab-light:#F7F7F7;
+  --grab-white:#FFFFFF;
+  --grab-border:#E5E7EB;
+  --grab-yellow:#FFD700;
+  --grab-red:#EF4444;
+  --grab-orange:#F97316;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Nunito',sans-serif;
+  background:#F2F4F6;
+  color:var(--grab-black);
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* TOP NAV — Grab style */
+.topnav{
+  background:var(--grab-white);
+  padding:0;
+  position:sticky;top:0;z-index:100;
+  border-bottom:1px solid var(--grab-border);
+}
+.topnav-inner{
+  max-width:900px;margin:0 auto;
+  padding:14px 20px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.logo{display:flex;align-items:center;gap:8px;}
+.logo-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--grab-green);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:900;color:#fff;
+  font-family:'Nunito',sans-serif;letter-spacing:-1px;
+}
+.logo-text{font-size:20px;font-weight:900;color:var(--grab-black);letter-spacing:-0.3px;}
+.logo-text span{color:var(--grab-green);}
+.nav-btn{
+  background:var(--grab-green);
+  color:#fff;
+  font-family:'Nunito',sans-serif;
+  font-size:14px;font-weight:800;
+  padding:10px 20px;
+  border-radius:99px;
+  text-decoration:none;
+  display:flex;align-items:center;gap:7px;
+  transition:background 0.15s,transform 0.1s;
+}
+.nav-btn:hover{background:var(--grab-green-dark);transform:scale(1.03);}
+
+/* HERO BANNER — Grab app home screen style */
+.hero-banner{
+  background:var(--grab-green);
+  padding:36px 20px 80px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-banner::before{
+  content:'';position:absolute;
+  right:-60px;top:-60px;
+  width:280px;height:280px;border-radius:50%;
+  background:rgba(255,255,255,0.08);
+}
+.hero-banner::after{
+  content:'';position:absolute;
+  right:40px;bottom:-80px;
+  width:200px;height:200px;border-radius:50%;
+  background:rgba(255,255,255,0.06);
+}
+.hero-inner{max-width:900px;margin:0 auto;position:relative;z-index:1;}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,0.18);
+  border:1px solid rgba(255,255,255,0.3);
+  color:#fff;
+  font-size:12px;font-weight:800;
+  padding:5px 14px;border-radius:99px;
+  margin-bottom:16px;letter-spacing:0.04em;
+}
+.hero-h1{
+  font-size:clamp(28px,6vw,52px);
+  font-weight:900;
+  color:#fff;
+  line-height:1.1;
+  margin-bottom:12px;
+  letter-spacing:-0.5px;
+}
+.hero-h1 span{
+  background:rgba(255,255,255,0.25);
+  border-radius:8px;
+  padding:0 6px;
+  display:inline;
+}
+.hero-sub{
+  font-size:clamp(14px,2.5vw,17px);
+  color:rgba(255,255,255,0.85);
+  font-weight:600;
+  line-height:1.55;
+  max-width:520px;
+  margin-bottom:24px;
+}
+.hero-sub b{color:#fff;font-weight:800;}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.hero-btn-primary{
+  background:#fff;color:var(--grab-green);
+  font-family:'Nunito',sans-serif;
+  font-size:15px;font-weight:900;
+  padding:13px 26px;border-radius:99px;
+  text-decoration:none;
+  display:flex;align-items:center;gap:8px;
+  transition:transform 0.12s,box-shadow 0.12s;
+  box-shadow:0 4px 20px rgba(0,0,0,0.15);
+}
+.hero-btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,0.2);}
+.hero-btn-sec{
+  background:rgba(255,255,255,0.15);
+  border:2px solid rgba(255,255,255,0.4);
+  color:#fff;
+  font-family:'Nunito',sans-serif;
+  font-size:15px;font-weight:800;
+  padding:13px 26px;border-radius:99px;
+  text-decoration:none;
+  transition:background 0.12s;
+}
+.hero-btn-sec:hover{background:rgba(255,255,255,0.25);}
+
+/* RATINGS FLOAT */
+.ratings-float{
+  max-width:900px;margin:0 auto;
+  padding:0 20px;
+  margin-top:-32px;
+  position:relative;z-index:10;
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  margin-bottom:20px;
+}
+.rating-card{
+  background:var(--grab-white);
+  border-radius:16px;
+  padding:14px 16px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.08);
+  display:flex;align-items:center;gap:12px;
+  text-decoration:none;
+  transition:transform 0.15s,box-shadow 0.15s;
+}
+.rating-card:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,0.12);}
+.rc-icon{font-size:28px;flex-shrink:0;}
+.rc-name{font-size:11px;font-weight:700;color:var(--grab-gray);text-transform:uppercase;letter-spacing:0.06em;}
+.rc-score{font-size:20px;font-weight:900;color:var(--grab-black);line-height:1.1;}
+.rc-stars{font-size:11px;color:#F59E0B;}
+.rc-verify{font-size:10px;font-weight:600;color:var(--grab-green);}
+
+/* BODY CONTENT */
+.content{max-width:900px;margin:0 auto;padding:0 20px 40px;}
+
+/* CARDS */
+.card{
+  background:var(--grab-white);
+  border-radius:20px;
+  padding:20px;
+  margin-bottom:16px;
+  box-shadow:0 2px 12px rgba(0,0,0,0.06);
+}
+
+/* SCARCITY */
+.scarcity-card{
+  background:linear-gradient(135deg,#FFF0F0,#FFF5F0);
+  border:1.5px solid #FECACA;
+  border-radius:20px;
+  padding:16px 20px;
+  margin-bottom:16px;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.sc-left{display:flex;align-items:center;gap:10px;}
+.pulse-dot{
+  width:10px;height:10px;border-radius:50%;background:var(--grab-red);
+  flex-shrink:0;animation:pdot 1.2s ease-in-out infinite;
+}
+@keyframes pdot{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0.6);}60%{box-shadow:0 0 0 7px rgba(239,68,68,0);}}
+.sc-title{font-size:14px;font-weight:800;color:#991B1B;}
+.sc-sub{font-size:11px;font-weight:600;color:#B91C1C;margin-top:2px;}
+.sc-badge{
+  background:var(--grab-red);color:#fff;
+  font-family:'Nunito',sans-serif;
+  font-size:13px;font-weight:900;
+  padding:8px 14px;border-radius:12px;
+  text-align:center;flex-shrink:0;
+}
+.sc-badge-num{font-size:26px;font-weight:900;line-height:1;}
+.sc-badge-lbl{font-size:9px;font-weight:700;opacity:0.85;text-transform:uppercase;letter-spacing:0.05em;}
+
+/* SECTION HEADER */
+.sec-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.sec-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:var(--grab-green-light);
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+}
+.sec-title{font-size:16px;font-weight:900;color:var(--grab-black);}
+.sec-sub{font-size:12px;font-weight:600;color:var(--grab-gray);}
+
+/* SOCIAL PROOF */
+.proof-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.proof-avs{display:flex;}
+.proof-av{
+  width:34px;height:34px;border-radius:50%;
+  border:3px solid var(--grab-white);
+  font-size:16px;display:flex;align-items:center;justify-content:center;
+  margin-left:-10px;flex-shrink:0;
+}
+.proof-av:first-child{margin-left:0;}
+.proof-text{}
+.proof-main{font-size:14px;font-weight:800;color:var(--grab-black);}
+.proof-stars{font-size:12px;color:#F59E0B;margin-top:2px;}
+
+/* USP CARDS */
+.usp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:4px;}
+.usp{
+  background:var(--grab-white);
+  border:1.5px solid var(--grab-border);
+  border-radius:18px;padding:16px 15px;
+  transition:border-color 0.15s,transform 0.15s;
+}
+.usp:hover{border-color:var(--grab-green);transform:translateY(-2px);}
+.usp-ico{font-size:26px;margin-bottom:8px;}
+.usp-t{font-size:14px;font-weight:900;color:var(--grab-black);margin-bottom:4px;}
+.usp-d{font-size:12px;font-weight:600;color:var(--grab-gray);line-height:1.5;}
+.usp-pill{
+  display:inline-block;margin-top:8px;
+  font-size:10px;font-weight:800;
+  padding:3px 10px;border-radius:99px;
+  background:var(--grab-green-light);
+  color:var(--grab-green-dark);
+  letter-spacing:0.03em;
+}
+.usp-pill.orange{background:#FFF3E8;color:#C2410C;}
+.usp-pill.blue{background:#EFF6FF;color:#1D4ED8;}
+.usp-pill.yellow{background:#FFFBEB;color:#92400E;}
+
+/* TRAINER */
+.trainer-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.tr-ava{
+  width:64px;height:64px;border-radius:50%;
+  background:var(--grab-green);
+  display:flex;align-items:center;justify-content:center;
+  font-size:30px;flex-shrink:0;
+  border:3px solid var(--grab-green-light);
+}
+.tr-label{font-size:11px;font-weight:700;color:var(--grab-green);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:3px;}
+.tr-name{font-size:17px;font-weight:900;color:var(--grab-black);margin-bottom:7px;}
+.tr-tags{display:flex;gap:7px;flex-wrap:wrap;}
+.tr-tag{
+  font-size:11px;font-weight:800;padding:4px 12px;border-radius:99px;
+}
+.tr-tag.ms{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;}
+.tr-tag.yr{background:#FFFBEB;color:#92400E;border:1px solid #FDE68A;}
+.tr-tag.since{background:var(--grab-green-light);color:var(--grab-green-dark);border:1px solid var(--grab-green-mid);}
+
+/* MODULES */
+.modules{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.mod{
+  display:flex;align-items:center;gap:11px;
+  background:var(--grab-light);
+  border-radius:14px;padding:13px 14px;
+  transition:background 0.15s;
+}
+.mod:hover{background:var(--grab-green-light);}
+.mod-ico{
+  width:40px;height:40px;border-radius:12px;
+  background:var(--grab-green-light);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+}
+.mod-t{font-size:13px;font-weight:900;color:var(--grab-black);}
+.mod-s{font-size:11px;font-weight:600;color:var(--grab-gray);margin-top:1px;}
+
+/* AI STRIP */
+.ai-strip{
+  background:linear-gradient(135deg,#F3F0FF,#EFF6FF);
+  border:1.5px solid #DDD6FE;
+  border-radius:20px;padding:18px 20px;
+  margin-bottom:16px;
+  display:flex;align-items:flex-start;gap:14px;
+}
+.ai-strip-ico{
+  width:48px;height:48px;border-radius:14px;
+  background:linear-gradient(135deg,#7C3AED,#2563EB);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;flex-shrink:0;
+}
+.ai-label{font-size:11px;font-weight:700;color:#7C3AED;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px;}
+.ai-chips{display:flex;gap:7px;flex-wrap:wrap;}
+.chip{
+  font-size:12px;font-weight:800;padding:5px 13px;border-radius:99px;
+  background:#EDE9FE;color:#5B21B6;
+  border:1px solid #DDD6FE;
+}
+
+/* OUTCOMES */
+.outcomes{
+  background:var(--grab-green-light);
+  border:1.5px solid var(--grab-green-mid);
+  border-radius:20px;padding:18px 20px;margin-bottom:16px;
+}
+.out-label{font-size:11px;font-weight:800;color:var(--grab-green-dark);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:12px;}
+.out-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;}
+.out-item{
+  display:flex;align-items:center;gap:9px;
+  font-size:13px;font-weight:700;color:#064E3B;
+}
+.out-check{
+  width:22px;height:22px;border-radius:99px;
+  background:var(--grab-green);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:12px;font-weight:900;flex-shrink:0;
+}
+
+/* STATS ROW */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+.stat{
+  background:var(--grab-white);
+  border:1.5px solid var(--grab-border);
+  border-radius:16px;padding:14px 10px;text-align:center;
+  box-shadow:0 2px 8px rgba(0,0,0,0.04);
+}
+.stat-ico{font-size:22px;margin-bottom:6px;}
+.stat-val{font-size:13px;font-weight:900;color:var(--grab-black);line-height:1.3;}
+.stat-key{font-size:9px;font-weight:700;color:var(--grab-gray);margin-top:3px;text-transform:uppercase;letter-spacing:0.07em;}
+
+/* TIMER */
+.timer{
+  background:var(--grab-white);
+  border:1.5px solid var(--grab-border);
+  border-radius:20px;padding:18px 20px;margin-bottom:16px;
+  text-align:center;
+  box-shadow:0 2px 12px rgba(0,0,0,0.06);
+}
+.timer-lbl{font-size:12px;font-weight:800;color:var(--grab-gray);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;}
+.timer-row{display:flex;justify-content:center;gap:8px;}
+.tbox{
+  background:var(--grab-black);border-radius:12px;
+  padding:10px 14px;min-width:60px;
+}
+.tval{font-size:26px;font-weight:900;color:#fff;line-height:1;}
+.tkey{font-size:9px;font-weight:700;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.07em;margin-top:3px;}
+.tsep{font-size:24px;font-weight:900;color:var(--grab-gray);align-self:center;padding-bottom:8px;}
+
+/* CTA SECTION */
+.cta-section{
+  background:var(--grab-green);
+  border-radius:24px;
+  padding:28px 22px;
+  margin-bottom:16px;
+  text-align:center;
+  position:relative;overflow:hidden;
+  box-shadow:0 8px 32px rgba(0,177,79,0.3);
+}
+.cta-section::before{
+  content:'';position:absolute;
+  top:-60px;right:-60px;
+  width:200px;height:200px;border-radius:50%;
+  background:rgba(255,255,255,0.07);pointer-events:none;
+}
+.cta-eyebrow{font-size:12px;font-weight:800;color:rgba(255,255,255,0.75);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;}
+.cta-h{font-size:clamp(20px,4vw,26px);font-weight:900;color:#fff;margin-bottom:20px;line-height:1.2;}
+
+/* WHATSAPP BUTTON */
+.wa-btn{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  background:#fff;
+  border-radius:18px;
+  padding:16px 22px;
+  text-decoration:none;
+  margin-bottom:10px;
+  max-width:400px;margin-left:auto;margin-right:auto;
+  transition:transform 0.12s,box-shadow 0.12s;
+  box-shadow:0 4px 20px rgba(0,0,0,0.15);
+  position:relative;z-index:1;
+}
+.wa-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,0.2);}
+.wa-btn:active{transform:scale(0.98);}
+.wa-ico{width:36px;height:36px;flex-shrink:0;}
+.wa-lbl{font-size:11px;font-weight:700;color:var(--grab-gray);text-transform:uppercase;letter-spacing:0.07em;text-align:left;}
+.wa-num{font-size:clamp(22px,5vw,30px);font-weight:900;color:var(--grab-green);line-height:1;text-align:left;}
+
+.wa-hint{font-size:11px;color:rgba(255,255,255,0.65);font-weight:600;margin-bottom:16px;position:relative;z-index:1;}
+
+.links-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+.link-pill{
+  display:flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,0.15);
+  border:1.5px solid rgba(255,255,255,0.3);
+  border-radius:12px;padding:10px 18px;
+  font-size:13px;font-weight:800;color:#fff;
+  text-decoration:none;
+  transition:background 0.12s;
+}
+.link-pill:hover{background:rgba(255,255,255,0.25);}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px 20px 30px;
+  background:var(--grab-white);
+  border-top:1px solid var(--grab-border);
+  margin-top:8px;
+}
+.foot-logo{font-size:20px;font-weight:900;color:var(--grab-black);margin-bottom:5px;}
+.foot-logo span{color:var(--grab-green);}
+.foot-sub{font-size:12px;font-weight:600;color:var(--grab-gray);}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .usp-grid{grid-template-columns:1fr 1fr;}
+  .modules{grid-template-columns:1fr 1fr;}
+  .out-list{grid-template-columns:1fr;}
+  .ratings-float{grid-template-columns:1fr 1fr;}
+  .stats{grid-template-columns:repeat(3,1fr);}
+  .links-row{flex-direction:column;align-items:center;}
+  .link-pill{width:100%;justify-content:center;max-width:320px;}
+}
+@media(max-width:400px){
+  .usp-grid{grid-template-columns:1fr;}
+  .modules{grid-template-columns:1fr;}
+  .stats{grid-template-columns:1fr 1fr;}
+  .ratings-float{grid-template-columns:1fr;}
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.hero-inner>*{animation:fadeUp 0.5s ease both;}
+.hero-tag{animation-delay:0s;}
+.hero-h1{animation-delay:0.1s;}
+.hero-sub{animation-delay:0.15s;}
+.hero-btns{animation-delay:0.2s;}
+.ratings-float{animation:fadeUp 0.5s 0.25s ease both;}
+.content>*{animation:fadeUp 0.5s ease both;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="logo">
+      <div class="logo-icon">JS</div>
+      <div class="logo-text">J<span>Square</span></div>
+    </div>
+    <a class="nav-btn" href="https://wa.me/9345929993?text=Hi%2C%20I%27m%20interested%20in%20the%20JSquare%20.NET%20Internship%202026.%20Please%20share%20more%20details." target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.554 4.12 1.523 5.855L0 24l6.338-1.493A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.371l-.36-.214-3.727.977.995-3.634-.234-.374A9.818 9.818 0 112 12a9.818 9.818 0 0110 9.818z"/></svg>
+      Enrol Now
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero-banner">
+  <div class="hero-inner">
+    <div class="hero-tag">🗓 2026 Intake — Now Open</div>
+    <h1 class="hero-h1">
+      Learn .NET.<br>
+      <span>Code with AI.</span><br>
+      Get Hired. 🚀
+    </h1>
+    <p class="hero-sub">
+      Coimbatore's most trusted IT internship — taught by a <b>Microsoft Certified Trainer</b> with <b>18 years</b> experience since 2007.
+    </p>
+    <div class="hero-btns">
+      <a class="hero-btn-primary" href="https://wa.me/9345929993?text=Hi%2C%20I%27m%20interested%20in%20the%20JSquare%20.NET%20Internship%202026.%20Please%20share%20more%20details." target="_blank">
+        💬 WhatsApp Us
+      </a>
+      <a class="hero-btn-sec" href="https://www.jsdevbrains.com/" target="_blank">
+        🌐 Visit Website
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- RATINGS FLOAT -->
+<div class="ratings-float">
+  <a class="rating-card" href="https://www.google.com/search?q=JSquare+Reviews" target="_blank">
+    <div class="rc-icon">🟢</div>
+    <div>
+      <div class="rc-name">Google</div>
+      <div class="rc-score">5.0 / 5</div>
+      <div class="rc-stars">★★★★★</div>
+      <div class="rc-verify">Verified Reviews</div>
+    </div>
+  </a>
+  <a class="rating-card" href="https://www.justdial.com/Coimbatore/J-Square-Training-Near-Ganga-Yamuna-Theatrekarpagam-Complex-Gandhipuram-Coimbatore/0422PX422-X422-100329160014-A9F9_BZDET" target="_blank">
+    <div class="rc-icon">🔴</div>
+    <div>
+      <div class="rc-name">JustDial</div>
+      <div class="rc-score">5.0 / 5</div>
+      <div class="rc-stars">★★★★★</div>
+      <div class="rc-verify">Verified Reviews</div>
+    </div>
+  </a>
+</div>
+
+<div class="content">
+
+  <!-- SCARCITY -->
+  <div class="scarcity-card">
+    <div class="sc-left">
+      <div class="pulse-dot"></div>
+      <div>
+        <div class="sc-title">Seats Filling Fast!</div>
+        <div class="sc-sub">Max 10 students per batch. Don't miss your spot.</div>
+      </div>
+    </div>
+    <div class="sc-badge">
+      <div class="sc-badge-num">7</div>
+      <div class="sc-badge-lbl">Left</div>
+    </div>
+  </div>
+
+  <!-- SOCIAL PROOF -->
+  <div class="card">
+    <div class="proof-row">
+      <div class="proof-avs">
+        <div class="proof-av" style="background:#00B14F;">👦</div>
+        <div class="proof-av" style="background:#0EA5E9;">👧</div>
+        <div class="proof-av" style="background:#8B5CF6;">🧑</div>
+        <div class="proof-av" style="background:#F59E0B;">👩</div>
+        <div class="proof-av" style="background:#EF4444;">👨</div>
+      </div>
+      <div class="proof-text">
+        <div class="proof-main">200+ students trained since 2007</div>
+        <div class="proof-stars">★★★★★ &nbsp;<span style="font-size:11px;font-weight:600;color:var(--grab-gray);">Coimbatore's #1 rated IT training</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY JSQUARE -->
+  <div style="margin-bottom:6px;">
+    <div style="font-size:16px;font-weight:900;color:var(--grab-black);margin-bottom:12px;">Why students choose JSquare</div>
+    <div class="usp-grid">
+      <div class="usp">
+        <div class="usp-ico">👤</div>
+        <div class="usp-t">Individual Monitoring</div>
+        <div class="usp-d">Every student tracked personally. Your growth is our responsibility.</div>
+        <span class="usp-pill">Personal attention</span>
+      </div>
+      <div class="usp">
+        <div class="usp-ico">👥</div>
+        <div class="usp-t">Max 10 Per Batch</div>
+        <div class="usp-d">Small batches. More trainer time. Faster learning for you.</div>
+        <span class="usp-pill">Small & focused</span>
+      </div>
+      <div class="usp">
+        <div class="usp-ico">📅</div>
+        <div class="usp-t">Training Since 2007</div>
+        <div class="usp-d">18+ years of producing job-ready developers you can trust.</div>
+        <span class="usp-pill yellow">Est. 2007</span>
+      </div>
+      <div class="usp">
+        <div class="usp-ico">🔄</div>
+        <div class="usp-t">AI-Updated Syllabus</div>
+        <div class="usp-d">Our curriculum evolves with the industry — always current, never outdated.</div>
+        <span class="usp-pill orange">Always current</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAINER -->
+  <div class="card" style="margin-top:16px;">
+    <div class="sec-header">
+      <div class="sec-icon">👨‍🏫</div>
+      <div>
+        <div class="sec-title">Your Trainer</div>
+        <div class="sec-sub">Microsoft Certified Trainer (MCT)</div>
+      </div>
+    </div>
+    <div class="trainer-row">
+      <div class="tr-ava">👨‍💻</div>
+      <div>
+        <div class="tr-label">Lead Instructor</div>
+        <div class="tr-name">Microsoft Certified Trainer</div>
+        <div class="tr-tags">
+          <span class="tr-tag ms">🏅 MCT Certified</span>
+          <span class="tr-tag yr">⚡ 18 Yrs Experience</span>
+          <span class="tr-tag since">📅 Since 2007</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULES -->
+  <div class="card">
+    <div class="sec-header">
+      <div class="sec-icon">📚</div>
+      <div>
+        <div class="sec-title">What You'll Master</div>
+        <div class="sec-sub">4 core tracks, industry-grade</div>
+      </div>
+    </div>
+    <div class="modules">
+      <div class="mod"><div class="mod-ico">🌐</div><div><div class="mod-t">Web Apps</div><div class="mod-s">.NET & APIs</div></div></div>
+      <div class="mod"><div class="mod-ico">📱</div><div><div class="mod-t">Mobile Apps</div><div class="mod-s">Cross-platform</div></div></div>
+      <div class="mod"><div class="mod-ico">🖥️</div><div><div class="mod-t">Desktop Apps</div><div class="mod-s">Pro software</div></div></div>
+      <div class="mod"><div class="mod-ico">🗄️</div><div><div class="mod-t">Database Design</div><div class="mod-s">Full data layer</div></div></div>
+    </div>
+  </div>
+
+  <!-- AI -->
+  <div class="ai-strip">
+    <div class="ai-strip-ico">🤖</div>
+    <div>
+      <div class="ai-label">AI Tools You'll Use Every Day</div>
+      <div class="ai-chips">
+        <span class="chip">GitHub Copilot</span>
+        <span class="chip">Claude AI</span>
+        <span class="chip">AI Workflows</span>
+        <span class="chip">Industry Practices</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- OUTCOMES -->
+  <div class="outcomes">
+    <div class="out-label">🎯 After This Internship You Will</div>
+    <div class="out-list">
+      <div class="out-item"><div class="out-check">✓</div>Build & deploy real .NET applications</div>
+      <div class="out-item"><div class="out-check">✓</div>Code 3× faster using AI tools</div>
+      <div class="out-item"><div class="out-check">✓</div>Walk in with a job-ready portfolio</div>
+      <div class="out-item"><div class="out-check">✓</div>Interview confidently for dev roles</div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><div class="stat-ico">⏳</div><div class="stat-val">Min 3 Months</div><div class="stat-key">Duration</div></div>
+    <div class="stat"><div class="stat-ico">👥</div><div class="stat-val">Max 10</div><div class="stat-key">Per Batch</div></div>
+    <div class="stat"><div class="stat-ico">👤</div><div class="stat-val">Individual</div><div class="stat-key">Monitoring</div></div>
+    <div class="stat"><div class="stat-ico">📅</div><div class="stat-val">Since 2007</div><div class="stat-key">18+ Years</div></div>
+    <div class="stat"><div class="stat-ico">💰</div><div class="stat-val">Money-Back</div><div class="stat-key">Guarantee</div></div>
+    <div class="stat"><div class="stat-ico">🏆</div><div class="stat-val">MCT</div><div class="stat-key">Certified</div></div>
+  </div>
+
+  <!-- TIMER -->
+  <div class="timer">
+    <div class="timer-lbl">⏰ Registration Closes In</div>
+    <div class="timer-row">
+      <div class="tbox"><div class="tval" id="tdays">00</div><div class="tkey">Days</div></div>
+      <div class="tsep">:</div>
+      <div class="tbox"><div class="tval" id="thrs">00</div><div class="tkey">Hrs</div></div>
+      <div class="tsep">:</div>
+      <div class="tbox"><div class="tval" id="tmins">00</div><div class="tkey">Mins</div></div>
+      <div class="tsep">:</div>
+      <div class="tbox"><div class="tval" id="tsecs">00</div><div class="tkey">Secs</div></div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="cta-eyebrow">One tap changes your career 👇</div>
+    <div class="cta-h">Ready to start? <br>WhatsApp us right now</div>
+    <a class="wa-btn" href="https://wa.me/9345929993?text=Hi%2C%20I%27m%20interested%20in%20the%20JSquare%20.NET%20Internship%202026.%20Please%20share%20more%20details." target="_blank">
+      <svg class="wa-ico" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="16" fill="rgba(0,177,79,0.12)"/>
+        <path d="M16 5C10.477 5 6 9.477 6 15c0 1.9.527 3.674 1.44 5.186L6 27l6.986-1.418A9.94 9.94 0 0016 26c5.523 0 10-4.477 10-10S21.523 5 16 5z" fill="#00B14F"/>
+        <path d="M21.5 18.5c-.277-.138-1.637-.806-1.89-.898-.254-.092-.438-.138-.623.138-.184.277-.713.898-.874 1.083-.16.184-.322.207-.599.07-.277-.139-1.17-.431-2.228-1.374-.823-.734-1.379-1.64-1.54-1.917-.16-.277-.017-.426.12-.564.124-.123.277-.322.415-.483.139-.16.185-.277.277-.461.093-.185.047-.346-.023-.484-.07-.139-.623-1.5-.853-2.054-.224-.539-.452-.466-.623-.475l-.53-.009c-.185 0-.484.07-.737.346-.254.277-.966.944-.966 2.303 0 1.358.99 2.671 1.128 2.855.139.185 1.947 2.972 4.718 4.166.659.285 1.174.455 1.575.582.662.21 1.265.181 1.74.11.531-.08 1.637-.669 1.868-1.315.23-.645.23-1.198.16-1.314-.068-.116-.252-.185-.53-.323z" fill="#fff"/>
+      </svg>
+      <div>
+        <div class="wa-lbl">Tap to WhatsApp</div>
+        <div class="wa-num">+9345929993</div>
+      </div>
+    </a>
+    <div class="wa-hint">💬 Opens WhatsApp with a message ready — reply in minutes</div>
+    <div class="links-row">
+      <a class="link-pill" href="https://www.jsdevbrains.com/" target="_blank">🌐 jsdevbrains.com</a>
+      <a class="link-pill" href="mailto:hello@jsquare.in">✉️ hello@jsquare.in</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="foot-logo">J<span>Square</span></div>
+  <div class="foot-sub">Microsoft Certified Trainer · Training Since 2007 · Coimbatore · 2026</div>
+</footer>
+
+<script>
+const deadline=new Date();
+deadline.setDate(deadline.getDate()+5);
+deadline.setHours(23,59,59,0);
+function tick(){
+  const now=new Date();
+  let diff=Math.max(0,deadline-now);
+  const d=Math.floor(diff/86400000);diff-=d*86400000;
+  const h=Math.floor(diff/3600000);diff-=h*3600000;
+  const m=Math.floor(diff/60000);diff-=m*60000;
+  const s=Math.floor(diff/1000);
+  document.getElementById('tdays').textContent=String(d).padStart(2,'0');
+  document.getElementById('thrs').textContent=String(h).padStart(2,'0');
+  document.getElementById('tmins').textContent=String(m).padStart(2,'0');
+  document.getElementById('tsecs').textContent=String(s).padStart(2,'0');
+}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
